@@ -13,19 +13,16 @@ VPY=.venv/bin/python
 echo "==> Instalando dependencias"
 "$VPY" -m pip install -q --disable-pip-version-check -r requirements.txt
 [ "${IA:-0}" = "1" ] && "$VPY" -m pip install -q --disable-pip-version-check -r requirements-ia.txt
-PRIMERA=0
 if [ ! -f .env ]; then
   echo "==> Creando .env con una clave secreta nueva"
   CLAVE="$("$VPY" -c 'import secrets; print(secrets.token_urlsafe(60))')"
   sed "s|^DJANGO_SECRET_KEY=.*|DJANGO_SECRET_KEY=${CLAVE}|" .env.example > .env
-  PRIMERA=1
 fi
 echo "==> Probando la conexión a la base de datos"
 "$VPY" manage.py comprobar_bd || { echo "Corrige DATABASE_URL en .env según el mensaje de arriba."; exit 1; }
 echo "==> Migraciones"
 "$VPY" manage.py migrate --noinput
-HAY="$("$VPY" manage.py shell -v 0 --no-imports -c 'from cuentas.models import User; print(int(User.objects.exists()))' | tail -1)"
-if [ "${DEMO:-0}" = "1" ] || [ "$PRIMERA" = "1" ] || [ "$HAY" = "0" ]; then
+if [ "${DEMO:-0}" = "1" ]; then
   echo "==> Datos de demostración (cuentas *@demo.pe, contraseña Demo2026)"
   "$VPY" manage.py sembrar_demo
 fi

@@ -12,8 +12,10 @@ def trasladar_modulos(apps, schema_editor):
     db = schema_editor.connection.alias
     fundo.objects.using(db).bulk_create([fundo(nombre="Achirana"), fundo(nombre="Papito")])
     for codigo, nombre in MODULOS.items():
-        registro = modulo.objects.using(db).create(nombre=nombre)
-        caseta.objects.using(db).filter(modulo_anterior=codigo).update(modulo=registro)
+        casetas_del_modulo = caseta.objects.using(db).filter(modulo_anterior=codigo)
+        if casetas_del_modulo.exists():
+            registro = modulo.objects.using(db).create(nombre=nombre)
+            casetas_del_modulo.update(modulo=registro)
 
 
 def restaurar_modulos(apps, schema_editor):

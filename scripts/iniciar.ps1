@@ -1,7 +1,7 @@
 ﻿# scripts/iniciar.ps1 — Arranque local en Windows (PowerShell 5.1 o 7):
 #   1) crea el entorno virtual .venv e instala las dependencias,
 #   2) crea .env desde .env.example con una clave secreta nueva (solo la primera vez),
-#   3) aplica las migraciones y, la primera vez, carga los datos de demostración,
+#   3) aplica las migraciones y carga datos de demostración si se pasa -Demo,
 #   4) revisa la configuración (python manage.py diagnostico),
 #   5) abre el worker de IA en otra ventana y la web + API en esta (http://127.0.0.1:8000).
 #
@@ -65,14 +65,12 @@ if ($IA) {
 }
 
 # ------------------------------------------------------------------ 2. .env
-$PrimeraVez = $false
 if (-not (Test-Path ".env")) {
     Paso "Creando .env desde .env.example (con una clave secreta nueva)"
     $clave = & $VenvPy -c "import secrets; print(secrets.token_urlsafe(60))"
     $contenido = Get-Content ".env.example" -Raw -Encoding UTF8
     $contenido = $contenido -replace "(?m)^DJANGO_SECRET_KEY=.*$", "DJANGO_SECRET_KEY=$clave"
     [System.IO.File]::WriteAllText((Join-Path $Raiz ".env"), $contenido, (New-Object System.Text.UTF8Encoding($false)))
-    $PrimeraVez = $true
     Write-Host "    Edita .env para conectar Supabase (DATABASE_URL), Cloudinary (CLOUDINARY_URL) y WhatsApp."
 }
 
@@ -85,9 +83,7 @@ Paso "Aplicando migraciones"
 & $VenvPy manage.py migrate --noinput
 if ($LASTEXITCODE -ne 0) { Falla "migrate falló: revisa el mensaje de arriba (python manage.py diagnostico lo explica)." }
 
-$hayUsuarios = & $VenvPy manage.py shell -v 0 --no-imports -c "from cuentas.models import User; print(int(User.objects.exists()))" 2>$null |
-    Select-Object -Last 1
-if ($Demo -or $PrimeraVez -or ("$hayUsuarios".Trim() -eq "0")) {
+if ($Demo) {
     Paso "Cargando datos de demostración (cuentas *@demo.pe, contraseña Demo2026)"
     & $VenvPy manage.py sembrar_demo
 }

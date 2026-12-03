@@ -63,6 +63,14 @@ Tomar como referencia `.env.example` y crear la configuración local necesaria.
 python manage.py migrate
 ```
 
+Una base nueva queda con los fundos **Achirana** y **Papito**, sin módulos, casetas, sesiones ni capturas precargadas. El arranque normal deja la carga de datos de demostración desactivada.
+
+Si la base es nueva, crea tu cuenta administradora antes de iniciar sesión.
+
+```powershell
+python manage.py createsuperuser
+```
+
 **6. Iniciar el servidor**
 
 ```powershell
