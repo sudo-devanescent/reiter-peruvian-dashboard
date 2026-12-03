@@ -23,7 +23,7 @@ class FakeClient:
         return f"wamid.{len(self.sent)}"
 
 
-@override_settings(PUBLIC_BASE_URL="https://riachuelo.example.pe", WHATSAPP_TEMPLATE="caso_confirmado",
+@override_settings(PUBLIC_BASE_URL="https://peruvian.example.pe", WHATSAPP_TEMPLATE="caso_confirmado",
                    WHATSAPP_TEMPLATE_LANG="es")
 class AvisosWhatsApp(TestCase):
     def setUp(self):
@@ -40,7 +40,7 @@ class AvisosWhatsApp(TestCase):
         self.assertEqual(p["template"]["name"], "caso_confirmado")
         params = [x["text"] for x in p["template"]["components"][0]["parameters"]]
         self.assertEqual(params[:4], ["SWG 1", "5", "Lateral A", "segmento SWG 1-S1 · marcador M1"])
-        self.assertEqual(params[5], f"https://riachuelo.example.pe/casos/{self.case.pk}/")
+        self.assertEqual(params[5], f"https://peruvian.example.pe/casos/{self.case.pk}/")
         self.assertTrue(all("\n" not in t and "\t" not in t for t in params))
         self.assertNotIn("cloudinary", str(p))  # nunca la imagen: solo el enlace al caso (requiere login)
 

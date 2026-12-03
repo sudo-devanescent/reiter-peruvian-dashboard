@@ -20,7 +20,7 @@ from ia.models import AiStatus, AiTask, ModelConfig
 from notificaciones import services as notif
 from notificaciones.whatsapp import WhatsAppError, get_client
 
-log = logging.getLogger("riachuelo.worker")
+log = logging.getLogger("peruvian.worker")
 
 
 class Command(BaseCommand):

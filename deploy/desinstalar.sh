@@ -4,10 +4,10 @@
 # si ya no se necesitan, después de exportar lo que quieras guardar).
 set -euo pipefail
 cd "$(dirname "$0")"
-echo "Esto detiene y elimina los contenedores e imágenes de la plataforma y la carpeta /srv/riachuelo."
+echo "Esto detiene y elimina los contenedores e imágenes de la plataforma y la carpeta /srv/peruvian."
 read -r -p "Escribe ELIMINAR para continuar: " r
 [ "$r" = "ELIMINAR" ] || { echo "Cancelado."; exit 0; }
 docker compose down --rmi all --volumes --remove-orphans || true
 docker builder prune -f >/dev/null || true
-cd / && rm -rf /srv/riachuelo
+cd / && rm -rf /srv/peruvian
 echo "Listo. Quita también el registro DNS «monitoreo» en Hostinger."

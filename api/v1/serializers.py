@@ -26,7 +26,7 @@ QUALITY_REASONS = ["EXPOSICION_OSCURA", "EXPOSICION_SATURADA", "NITIDEZ_BAJA", "
 SESSION_STATUSES = [s for s in SessionStatus.values]  # SYNCED es solo local: nunca se envía
 
 
-log = logging.getLogger("riachuelo.api.contrato")
+log = logging.getLogger("peruvian.api.contrato")
 
 
 class ContractWatchMixin:

@@ -9,8 +9,8 @@
   const lienzo = visor.querySelector(".lienzo");
   const img = lienzo.querySelector("img");
   const nivel = visor.querySelector(".zoom-nivel");
-  const sonar = (n) => window.RiachueloSonido && window.RiachueloSonido(n);
-  const aviso = (o) => window.RiachueloToast && window.RiachueloToast(o);
+  const sonar = (n) => window.PeruvianSonido && window.PeruvianSonido(n);
+  const aviso = (o) => window.PeruvianToast && window.PeruvianToast(o);
   const ancho = parseFloat(visor.dataset.ancho) || 0, alto = parseFloat(visor.dataset.alto) || 0;
   if (ancho && alto) visor.style.setProperty("--ar", String(ancho / alto));
 
@@ -103,7 +103,7 @@
     nueva.onerror = () => {
       if (boton) boton.removeAttribute("aria-busy");
       aviso({ tipo: "error", texto: "No se pudo cargar la foto original. El problema quedó registrado." });
-      if (window.RiachueloReportar) window.RiachueloReportar("foto", "No cargó la foto original del caso", location.pathname);
+      if (window.PeruvianReportar) window.PeruvianReportar("foto", "No cargó la foto original del caso", location.pathname);
     };
     nueva.src = url;
   }
@@ -127,7 +127,7 @@
   img.addEventListener("error", () => {
     visor.classList.remove("cargando");
     visor.classList.add("foto-fallo");
-    if (window.RiachueloReportar) window.RiachueloReportar("foto", "No cargó la foto de revisión del caso (transformación «revision» de Cloudinary)", location.pathname);
+    if (window.PeruvianReportar) window.PeruvianReportar("foto", "No cargó la foto de revisión del caso (transformación «revision» de Cloudinary)", location.pathname);
   }, { once: true });
 
   // resaltar caja ↔ fila de la tabla
@@ -177,7 +177,7 @@
     actualizar();
   }
   prepararPanel();
-  document.addEventListener("riachuelo:panel", prepararPanel);
+  document.addEventListener("peruvian:panel", prepararPanel);
 
   function elegir(valor) {
     const form = document.getElementById("form-decision");

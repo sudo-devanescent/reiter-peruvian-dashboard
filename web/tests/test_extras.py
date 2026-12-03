@@ -62,7 +62,7 @@ class ErroresDelNavegador(TestCase):
     def test_error_queda_en_la_consola_del_servidor(self):
         c = Client()
         c.force_login(self.w.esp)
-        with self.assertLogs("riachuelo.navegador", "ERROR") as logs:
+        with self.assertLogs("peruvian.navegador", "ERROR") as logs:
             r = c.post(reverse("diagnostico:error_cliente"), json.dumps({
                 "tipo": "javascript", "mensaje": "x is not defined", "pagina": "/casos/", "detalle": "app.js:10"}),
                 content_type="application/json")
@@ -75,7 +75,7 @@ class ErroresDelNavegador(TestCase):
         self.assertEqual(c.post(reverse("diagnostico:error_cliente"), "{}", content_type="application/json").status_code,
                          403)
         c = Client()
-        with self.assertLogs("riachuelo.navegador", "WARNING"):
+        with self.assertLogs("peruvian.navegador", "WARNING"):
             for _ in range(35):
                 c.post(reverse("diagnostico:error_cliente"), json.dumps({"tipo": "foto", "mensaje": "no cargó"}),
                        content_type="application/json")

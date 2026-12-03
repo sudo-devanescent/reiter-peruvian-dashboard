@@ -34,7 +34,7 @@
   });
   window.addEventListener("unhandledrejection", (e) => reportar("promesa", e.reason && e.reason.message ? e.reason.message : e.reason,
     e.reason && e.reason.stack ? e.reason.stack : ""));
-  window.RiachueloReportar = reportar;
+  window.PeruvianReportar = reportar;
 
   // ---------------------------------------------------------------- sonidos (mismos archivos que la app móvil)
   const Sonidos = (() => {
@@ -42,7 +42,7 @@
     const nombres = ["tap", "toggle", "confirm", "success", "error", "notify"];
     const volumen = { tap: 0.22, toggle: 0.3, confirm: 0.4, success: 0.45, error: 0.4, notify: 0.5 };
     const cache = {};
-    let activo = almacen.get("riachuelo.sonido", "1") === "1";
+    let activo = almacen.get("peruvian.sonido", "1") === "1";
     let listo = false;
     function preparar() {
       if (listo || !base) return;
@@ -56,7 +56,7 @@
       if (!a) return;
       try { const c = a.cloneNode(); c.volume = volumen[n]; const p = c.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* sin audio */ }
     }
-    function alternar() { activo = !activo; almacen.set("riachuelo.sonido", activo ? "1" : "0"); pintar(); if (activo) play("toggle"); }
+    function alternar() { activo = !activo; almacen.set("peruvian.sonido", activo ? "1" : "0"); pintar(); if (activo) play("toggle"); }
     function pintar() {
       const b = $("#boton-sonido");
       if (!b) return;
@@ -68,7 +68,7 @@
     document.addEventListener("keydown", preparar, { once: true });
     return { play, alternar, pintar };
   })();
-  window.RiachueloSonido = Sonidos.play;
+  window.PeruvianSonido = Sonidos.play;
 
   // ---------------------------------------------------------------- barra de progreso
   const Progreso = (() => {
@@ -104,7 +104,7 @@
     svg.appendChild(use);
     return svg;
   }
-  window.RiachueloIcono = icono;
+  window.PeruvianIcono = icono;
   function toast({ tipo = "info", titulo = "", texto = "", url = null, persistente = false, duracion = 6000, copiar = null, sonido = true }) {
     const cont = $("#toasts");
     if (!cont) return null;
@@ -144,7 +144,7 @@
     if (sonido) Sonidos.play(tipo === "success" ? "success" : tipo === "error" || tipo === "warning" ? "error" : tipo === "actividad" ? "notify" : "tap");
     return t;
   }
-  window.RiachueloToast = toast;
+  window.PeruvianToast = toast;
 
   function mensajesAToasts(root) {
     $$(".mensajes li", root).forEach((li) => {
@@ -231,7 +231,7 @@
       setTimeout(() => si.focus(), 30);
     });
   }
-  window.RiachueloConfirmar = confirmar;
+  window.PeruvianConfirmar = confirmar;
 
   document.addEventListener("submit", (e) => {
     const form = e.target;
@@ -330,7 +330,7 @@
           panel.classList.remove("agitar"); void panel.offsetWidth; panel.classList.add("agitar");
           if (xhr.status === 422) { Sonidos.play("error"); const err = $(".errorlist", panel); if (err) err.scrollIntoView({ behavior: "smooth", block: "center" }); }
         }
-        document.dispatchEvent(new CustomEvent("riachuelo:panel"));
+        document.dispatchEvent(new CustomEvent("peruvian:panel"));
       }
     }
   });
@@ -525,7 +525,7 @@ pintarRedLogin();
       input.addEventListener("input", pintar); pintar();
     });
   }
-  document.addEventListener("riachuelo:panel", () => contadores(document));
+  document.addEventListener("peruvian:panel", () => contadores(document));
 
   const requisitos = $("#requisitos");
   if (requisitos) {
@@ -615,11 +615,11 @@ pintarRedLogin();
     if (escribiendo || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "?") {
       e.preventDefault();
-      document.dispatchEvent(new CustomEvent("riachuelo:atajos"));
+      document.dispatchEvent(new CustomEvent("peruvian:atajos"));
     }
   });
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-atajos]")) document.dispatchEvent(new CustomEvent("riachuelo:atajos")); });
-  document.addEventListener("riachuelo:atajos", () => {
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-atajos]")) document.dispatchEvent(new CustomEvent("peruvian:atajos")); });
+  document.addEventListener("peruvian:atajos", () => {
     const enCaso = !!$("#visor");
     confirmar({ titulo: "Atajos de teclado", peligro: false, aceptar: "Entendido", soloAceptar: true,
       texto: enCaso ? "C confirmar · D descartar · I evidencia insuficiente · Ctrl+Enter guardar · B mostrar u ocultar cajas · + / − zoom · 0 ajustar · F pantalla completa · ? esta ayuda"

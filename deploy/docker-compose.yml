@@ -6,10 +6,10 @@
 # Aislamiento: usuario sin privilegios dentro del contenedor, sistema de archivos de solo lectura, sin capacidades
 # de Linux, límites de RAM/CPU (OpenClaw nunca se queda sin recursos) y logs con tope de tamaño.
 # Las variables ${...} las escribe deploy/instalar.sh en deploy/.env; los secretos van en deploy/.env.piloto.
-name: riachuelo
+name: peruvian
 
 x-comun: &comun
-  image: riachuelo-plataforma:latest
+  image: peruvian-plataforma:latest
   env_file: [.env.piloto]
   restart: unless-stopped
   read_only: true
@@ -51,18 +51,18 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=${TRAEFIK_NETWORK}"
-      - "traefik.http.services.riachuelo.loadbalancer.server.port=8000"
-      - "traefik.http.routers.riachuelo.rule=Host(`${DOMINIO}`)"
-      - "traefik.http.routers.riachuelo.entrypoints=${TRAEFIK_ENTRY_HTTPS}"
-      - "traefik.http.routers.riachuelo.tls=true"
-      - "traefik.http.routers.riachuelo.tls.certresolver=${TRAEFIK_CERTRESOLVER}"
-      - "traefik.http.routers.riachuelo.service=riachuelo"
-      - "traefik.http.routers.riachuelo-http.rule=Host(`${DOMINIO}`)"
-      - "traefik.http.routers.riachuelo-http.entrypoints=${TRAEFIK_ENTRY_HTTP}"
-      - "traefik.http.routers.riachuelo-http.middlewares=riachuelo-a-https"
-      - "traefik.http.routers.riachuelo-http.service=riachuelo"
-      - "traefik.http.middlewares.riachuelo-a-https.redirectscheme.scheme=https"
-      - "traefik.http.middlewares.riachuelo-a-https.redirectscheme.permanent=true"
+      - "traefik.http.services.peruvian.loadbalancer.server.port=8000"
+      - "traefik.http.routers.peruvian.rule=Host(`${DOMINIO}`)"
+      - "traefik.http.routers.peruvian.entrypoints=${TRAEFIK_ENTRY_HTTPS}"
+      - "traefik.http.routers.peruvian.tls=true"
+      - "traefik.http.routers.peruvian.tls.certresolver=${TRAEFIK_CERTRESOLVER}"
+      - "traefik.http.routers.peruvian.service=peruvian"
+      - "traefik.http.routers.peruvian-http.rule=Host(`${DOMINIO}`)"
+      - "traefik.http.routers.peruvian-http.entrypoints=${TRAEFIK_ENTRY_HTTP}"
+      - "traefik.http.routers.peruvian-http.middlewares=peruvian-a-https"
+      - "traefik.http.routers.peruvian-http.service=peruvian"
+      - "traefik.http.middlewares.peruvian-a-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.peruvian-a-https.redirectscheme.permanent=true"
 
   worker:
     <<: *comun

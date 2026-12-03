@@ -73,7 +73,7 @@ def capture(w, gps=True, marker=True, quality=QualityStatus.UTILIZABLE, monitori
         device=w.device, camera_role=role, camera_user=w.op, operator_user=w.op,
         captured_at=timezone.now() - timedelta(minutes=80), width=3000, height=4000, size_bytes=3_900_000,
         md5=hashlib.md5(str(cid).encode()).hexdigest(), quality_status=quality, app_version="0.3.0",
-        retake_context=retake_context, cloudinary_public_id=f"riachuelo/dev/{w.session.pk}/{p.pk}/{cid}",
+        retake_context=retake_context, cloudinary_public_id=f"peruvian/dev/{w.session.pk}/{p.pk}/{cid}",
         cloudinary_version=1759500000, cloudinary_bytes=3_900_000, cloudinary_format="jpg")
     QualityResult.objects.create(capture=cap, status=quality, profile_version="Q0")
     return cap

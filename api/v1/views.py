@@ -32,7 +32,7 @@ from evidencias.models import Capture
 from monitoreo import services as monitoreo
 from monitoreo.models import LateralCode
 
-log = logging.getLogger("riachuelo.api")
+log = logging.getLogger("peruvian.api")
 
 
 def _valid(serializer_class, data):

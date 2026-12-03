@@ -23,7 +23,7 @@ from auditoria import services as audit
 from cuentas.models import MOBILE_ROLES, WEB_ROLES, AccountStatus, Device, PasswordResetRequest, Role, User, UserRole
 from cuentas.validators import PHONE_RE
 
-log = logging.getLogger("riachuelo.cuentas")
+log = logging.getLogger("peruvian.cuentas")
 
 TEMP_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"  # sin 0/O/1/l/I
 STATUS_ERRORS = {
@@ -49,7 +49,7 @@ def _blacklist_refresh_tokens(user):
 
 # Tipos de cuenta (v1.1, ADR-W-005). Una persona del campo y una de la web tienen cuentas distintas:
 #   · cuenta de la APP  → solo OPERADOR_CAMPO (rol único). Entra únicamente a la app móvil.
-#   · cuenta de la WEB  → ESPECIALISTA_FITOSANITARIO, SUPERVISOR y/o ADMINISTRADOR (los permisos se suman, DW-04).
+#   · cuenta de la WEB  → ADMINISTRADOR.
 #     ADMINISTRADOR también puede usar la app (MOBILE_ROLES), por eso no necesita el rol de operador.
 ROLES_DE_LA_APP = frozenset({Role.OPERADOR_CAMPO})
 ROLES_DE_LA_WEB = WEB_ROLES

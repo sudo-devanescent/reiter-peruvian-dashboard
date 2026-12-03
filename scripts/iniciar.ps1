@@ -100,7 +100,7 @@ if ($LASTEXITCODE -ne 0) { Write-Host "    Hay errores de configuración (arriba
 # ------------------------------------------------------------------ 5. worker y servidor
 if (-not $SinWorker) {
     Paso "Abriendo el worker de IA en otra ventana (análisis de fotos y avisos de WhatsApp)"
-    $cmd = "Set-Location '$Raiz'; `$env:PYTHONUTF8='1'; `$host.UI.RawUI.WindowTitle='Riachuelo - worker IA'; & '$VenvPy' manage.py worker_ia"
+    $cmd = "Set-Location '$Raiz'; `$env:PYTHONUTF8='1'; `$host.UI.RawUI.WindowTitle='Peruvian - worker IA'; & '$VenvPy' manage.py worker_ia"
     Start-Process powershell -ArgumentList @("-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $cmd) | Out-Null
 }
 
@@ -109,5 +109,5 @@ Write-Host "    Web:        http://127.0.0.1:$Puerto/"
 Write-Host "    Celulares:  usa la IP que aparece abajo (misma red Wi-Fi). Si Windows pregunta por el Firewall,"
 Write-Host "                permite el acceso en 'Redes privadas'."
 Write-Host "    Detener:    Ctrl + C"
-$host.UI.RawUI.WindowTitle = "Riachuelo - web y API"
+$host.UI.RawUI.WindowTitle = "Peruvian - web y API"
 & $VenvPy manage.py runserver "0.0.0.0:$Puerto"

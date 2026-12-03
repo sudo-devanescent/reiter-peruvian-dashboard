@@ -9,8 +9,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 WORKDIR /app
-RUN groupadd --system --gid 10001 riachuelo \
-    && useradd --system --uid 10001 --gid riachuelo --home-dir /app --shell /usr/sbin/nologin riachuelo
+RUN groupadd --system --gid 10001 peruvian \
+    && useradd --system --uid 10001 --gid peruvian --home-dir /app --shell /usr/sbin/nologin peruvian
 
 # Dependencias primero (se reutilizan en cada actualización si requirements no cambia).
 COPY requirements.txt requirements-ia.txt ./
@@ -26,6 +26,6 @@ RUN APP_ENV=dev DJANGO_DEBUG=false DATABASE_URL= CLOUDINARY_URL= \
     python manage.py collectstatic --noinput -v 0 \
     && mkdir -p /app/modelos
 
-USER riachuelo
+USER peruvian
 EXPOSE 8000
 CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000"]

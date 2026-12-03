@@ -8,7 +8,7 @@ from django.core.cache import cache
 from django.http import HttpResponse
 from django.views.decorators.http import require_POST
 
-log = logging.getLogger("riachuelo.navegador")
+log = logging.getLogger("peruvian.navegador")
 MAX_POR_MINUTO = 30
 
 

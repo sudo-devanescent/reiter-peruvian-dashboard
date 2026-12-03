@@ -1,4 +1,4 @@
-# Contexto completo de la plataforma web Riachuelo (estado al 08/10/2026)
+# Contexto completo de la plataforma web Peruvian (estado al 08/10/2026)
 
 Documento de traspaso para continuar el trabajo en otro chat. Describe lo que ya está hecho, lo que se usa, lo que está funcionando en producción, cómo se hacen y se publican los cambios, y todo lo que falta. Está escrito para que alguien (persona o IA) sin historial previo pueda retomar el proyecto sin preguntar nada.
 
@@ -27,11 +27,11 @@ Principios del dominio que no cambian:
 
 En producción y funcionando:
 
-- URL pública: https://monitoreo.agricolariachuelo.org
+- URL pública: https://monitoreo.agricolaperuvian.org
 - Certificado HTTPS de Let's Encrypt emitido y con renovación automática (lo maneja Traefik).
-- Base de datos: Supabase PostgreSQL, proyecto riachuelo-piloto (región São Paulo, sa-east-1, plan Free), sin datos de demostración.
+- Base de datos: Supabase PostgreSQL, proyecto peruvian-piloto (región São Paulo, sa-east-1, plan Free), sin datos de demostración.
 - Fotos: Cloudinary (cloud wd9meyw0), clave API dedicada al piloto, prefijo de carpetas "piloto".
-- Contenedores Docker en un VPS de Hostinger: riachuelo-web-1 (web + API) y riachuelo-worker-1 (worker de IA y avisos).
+- Contenedores Docker en un VPS de Hostinger: peruvian-web-1 (web + API) y peruvian-worker-1 (worker de IA y avisos).
 - Cuenta de administrador creada (con createsuperuser).
 - Catálogo piloto cargado: lotes SWG1 (31 hileras), SWG2 (16 hileras), SWG5 (36 hileras), total 83 hileras. Cada hilera tiene un segmento "-S1" llamado "Hxx completa" y marcadores "-INI" y "-FIN". Ninguno tiene coordenadas todavía. Se cargaron con un script ejecutado por SSH el 07/10.
 - Versiones de la web entregadas: v1.0 (web completa según el Maestro Web), v1.1 (alta de cuentas "Nueva cuenta" y reglas de tipos de cuenta, ADR-W-005), v1.2 (gestión de catálogos desde la web, ADR-W-006).
@@ -99,11 +99,11 @@ Servicios externos:
 
 ## 4. Estructura del repositorio
 
-Repositorio GitHub: OskitarBB/agricola-riachuelo-platform (público). Rama de trabajo: prueba2. El compañero de equipo creó el repositorio; Oscar es colaborador.
+Repositorio GitHub: OskitarBB/agricola-peruvian-platform (público). Rama de trabajo: prueba2. El compañero de equipo creó el repositorio; Oscar es colaborador.
 
-Carpeta local en la PC de Oscar: C:\Users\oscos\Videos\agricola-riachuelo-platform
+Carpeta local en la PC de Oscar: C:\Users\oscos\Videos\agricola-peruvian-platform
 
-Carpeta en el VPS: /srv/riachuelo (clon del repositorio, permisos 700).
+Carpeta en el VPS: /srv/peruvian (clon del repositorio, permisos 700).
 
 Contenido de la raíz:
 
@@ -115,7 +115,7 @@ Contenido de la raíz:
 - requirements.txt y requirements-ia.txt
 - .env.example: plantilla de variables para desarrollo local.
 - .gitignore: excluye .env, db.sqlite3, media/, staticfiles/, .venv/, .vscode/, *.log, pesos de IA (*.pt, *.onnx, ia/inference/weights/*), respaldos/.
-- riachuelo-plataforma.tar.gz: paquete viejo del primer despliegue (antes de usar git en el VPS). Ya no se usa.
+- peruvian-plataforma.tar.gz: paquete viejo del primer despliegue (antes de usar git en el VPS). Ya no se usa.
 
 Aplicaciones Django:
 
@@ -136,7 +136,7 @@ Aplicaciones Django:
 Carpeta deploy/ (despliegue en el VPS):
 
 - docker-compose.yml
-- instalar.sh (primera instalación; detecta Traefik en modo host y crea la red riachuelo-proxy)
+- instalar.sh (primera instalación; detecta Traefik en modo host y crea la red peruvian-proxy)
 - actualizar.sh (reconstruye y reinicia; muestra los logs si la web no arranca)
 - desinstalar.sh (borra todo lo de la plataforma sin tocar OpenClaw ni Traefik)
 - env.piloto.plantilla (plantilla de secretos del VPS)
@@ -153,7 +153,7 @@ Carpeta docs/:
 - REPORTE_AVANCE.md (bitácora de avance, regla W-24)
 - adr/ADR-W-001 a ADR-W-006
 - img/arquitectura_produccion.png (diagrama de arquitectura en producción, sin OpenClaw)
-- Plataforma_Riachuelo_como_funciona.pdf (presentación de 79 diapositivas)
+- Plataforma_Peruvian_como_funciona.pdf (presentación de 79 diapositivas)
 
 
 ## 5. Cómo se hacen los cambios: VS Code, Git, GitHub y VPS
@@ -161,14 +161,14 @@ Carpeta docs/:
 El código vive en tres lugares que se mantienen iguales con Git:
 
 1. La PC de Oscar (VS Code), donde se editan los archivos.
-2. GitHub (OskitarBB/agricola-riachuelo-platform, rama prueba2), el punto de encuentro del equipo.
-3. El VPS (/srv/riachuelo), donde corre la plataforma real.
+2. GitHub (OskitarBB/agricola-peruvian-platform, rama prueba2), el punto de encuentro del equipo.
+3. El VPS (/srv/peruvian), donde corre la plataforma real.
 
 Los cambios siempre van en esta dirección: PC, luego GitHub, luego VPS. Nunca se edita código directamente en el VPS (solo el archivo de secretos .env.piloto y la carpeta modelos/).
 
 ### 5.1 Antes de empezar a trabajar (en la PC)
 
-Abrir la carpeta C:\Users\oscos\Videos\agricola-riachuelo-platform en VS Code. Abrir la terminal integrada (Ctrl + ñ o menú Terminal, New Terminal) y traer lo último que haya subido el equipo:
+Abrir la carpeta C:\Users\oscos\Videos\agricola-peruvian-platform en VS Code. Abrir la terminal integrada (Ctrl + ñ o menú Terminal, New Terminal) y traer lo último que haya subido el equipo:
 
 ```
 git pull
@@ -224,12 +224,12 @@ Entrar al VPS de una de dos formas:
 Luego ejecutar:
 
 ```
-cd /srv/riachuelo && git pull && bash deploy/actualizar.sh
+cd /srv/peruvian && git pull && bash deploy/actualizar.sh
 ```
 
 Qué hace actualizar.sh, paso a paso:
 
-1. docker compose build web: reconstruye la imagen riachuelo-plataforma:latest con el código nuevo (instala dependencias solo si cambió requirements; ejecuta collectstatic).
+1. docker compose build web: reconstruye la imagen peruvian-plataforma:latest con el código nuevo (instala dependencias solo si cambió requirements; ejecuta collectstatic).
 2. docker compose up -d --remove-orphans: reinicia web y worker con la imagen nueva.
 3. Al arrancar, el contenedor web ejecuta python manage.py migrate --noinput (aplica migraciones nuevas) y luego gunicorn.
 4. Espera hasta 200 segundos a que el chequeo de salud (/api/v1/health) diga healthy.
@@ -244,8 +244,8 @@ Si en el VPS git pull se queja de cambios locales (no debería pasar porque no s
 
 ### 5.5 Verificar después de actualizar
 
-- Abrir https://monitoreo.agricolariachuelo.org y entrar.
-- En el VPS: cd /srv/riachuelo/deploy y docker compose ps (ambos contenedores deben estar Up; web en healthy).
+- Abrir https://monitoreo.agricolaperuvian.org y entrar.
+- En el VPS: cd /srv/peruvian/deploy y docker compose ps (ambos contenedores deben estar Up; web en healthy).
 - Ver la consola: docker compose logs -f --tail 50 web worker (Ctrl + C para salir).
 - Diagnóstico completo: docker compose exec web python manage.py diagnostico
 
@@ -258,13 +258,13 @@ Si en el VPS git pull se queja de cambios locales (no debería pasar porque no s
 - Sistema: Ubuntu 24.04.
 - Recursos: 1 vCPU, 3,8 GB de RAM, 48 GB de disco.
 - IP pública: 179.198.103.82
-- El VPS se comparte con OpenClaw, un proyecto personal de Oscar que no tiene relación con Riachuelo. La plataforma no toca OpenClaw ni su configuración. OpenClaw no aparece en el diagrama de arquitectura.
+- El VPS se comparte con OpenClaw, un proyecto personal de Oscar que no tiene relación con Peruvian. La plataforma no toca OpenClaw ni su configuración. OpenClaw no aparece en el diagrama de arquitectura.
 - Acceso: root, por SSH o por la consola web de Hostinger. El usuario ejecuta los comandos; la IA nunca pide ni escribe la contraseña de root.
 
 ### 6.2 Dominio y DNS
 
-- Dominio: agricolariachuelo.org, comprado en Hostinger.
-- Subdominio de la plataforma: monitoreo.agricolariachuelo.org
+- Dominio: agricolaperuvian.org, comprado en Hostinger.
+- Subdominio de la plataforma: monitoreo.agricolaperuvian.org
 - Registro DNS: tipo A, nombre monitoreo, apunta a 179.198.103.82, TTL 300. Lo creó el soporte de Hostinger porque el editor DNS del panel mostraba el error "Order not found".
 - Servidores de nombres: lunar.dns-parking.com y solar.dns-parking.com (los de Hostinger).
 - Durante el proceso de reclamo del dominio apareció un mensaje engañoso de "no disponible"; se resolvió con soporte.
@@ -273,23 +273,23 @@ Si en el VPS git pull se queja de cambios locales (no debería pasar porque no s
 
 - En el VPS ya corría un Traefik (contenedor traefik-mzks-traefik-1) instalado con OpenClaw. Ocupa los puertos 80 y 443.
 - Traefik está en modo de red host. Entrypoints: websecure (443) y web (80). Resolvedor de certificados: letsencrypt.
-- La plataforma no instala otro proxy ni modifica Traefik. Se conecta mediante la red Docker riachuelo-proxy (la crea instalar.sh) y etiquetas (labels) en el contenedor web.
-- Reglas de Traefik (labels del servicio web): router riachuelo para Host(monitoreo.agricolariachuelo.org) en websecure con TLS y certresolver letsencrypt hacia el puerto 8000 del contenedor; router riachuelo-http en web (80) con redirección permanente a https.
-- Si el certificado falla (por ejemplo, el DNS aún no había propagado y Let's Encrypt devolvió NXDOMAIN), se fuerza un nuevo intento con: cd /srv/riachuelo/deploy && docker compose up -d --force-recreate web
+- La plataforma no instala otro proxy ni modifica Traefik. Se conecta mediante la red Docker peruvian-proxy (la crea instalar.sh) y etiquetas (labels) en el contenedor web.
+- Reglas de Traefik (labels del servicio web): router peruvian para Host(monitoreo.agricolaperuvian.org) en websecure con TLS y certresolver letsencrypt hacia el puerto 8000 del contenedor; router peruvian-http en web (80) con redirección permanente a https.
+- Si el certificado falla (por ejemplo, el DNS aún no había propagado y Let's Encrypt devolvió NXDOMAIN), se fuerza un nuevo intento con: cd /srv/peruvian/deploy && docker compose up -d --force-recreate web
 
-### 6.4 Contenedores (proyecto Docker Compose "riachuelo")
+### 6.4 Contenedores (proyecto Docker Compose "peruvian")
 
-Imagen: riachuelo-plataforma:latest, construida desde el Dockerfile del repositorio. Una sola imagen para los dos servicios.
+Imagen: peruvian-plataforma:latest, construida desde el Dockerfile del repositorio. Una sola imagen para los dos servicios.
 
-Servicio web (contenedor riachuelo-web-1):
+Servicio web (contenedor peruvian-web-1):
 
 - Comando: python manage.py migrate --noinput y luego gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 4 --worker-tmp-dir /dev/shm --timeout 60 --graceful-timeout 20 --forwarded-allow-ips=*
 - Sirve la web, la API /api/v1, Django Admin en /gestion/ y los estáticos (WhiteNoise).
 - Límites: 700 MB de RAM, 0,8 CPU.
 - Chequeo de salud cada 30 segundos contra http://127.0.0.1:8000/api/v1/health (con cabeceras Host y X-Forwarded-Proto https), 3 reintentos, 90 segundos de gracia al arrancar.
-- Redes: proxy (riachuelo-proxy, para Traefik) e interna.
+- Redes: proxy (peruvian-proxy, para Traefik) e interna.
 
-Servicio worker (contenedor riachuelo-worker-1):
+Servicio worker (contenedor peruvian-worker-1):
 
 - Comando: python manage.py worker_ia
 - Analiza fotos (cuando haya modelo) y envía avisos. Nunca atiende HTTP.
@@ -299,7 +299,7 @@ Servicio worker (contenedor riachuelo-worker-1):
 
 Aislamiento y seguridad comunes a ambos:
 
-- Usuario sin privilegios riachuelo (uid y gid 10001).
+- Usuario sin privilegios peruvian (uid y gid 10001).
 - Sistema de archivos de solo lectura (read_only), con /tmp en memoria de 64 MB.
 - cap_drop ALL (sin capacidades de Linux) y no-new-privileges.
 - restart: unless-stopped (se levantan solos si el VPS reinicia).
@@ -311,22 +311,22 @@ Dockerfile:
 
 - Base python:3.12-slim-bookworm.
 - Variables PYTHONDONTWRITEBYTECODE, PYTHONUNBUFFERED, PYTHONUTF8, PIP_NO_CACHE_DIR.
-- Crea el usuario riachuelo 10001.
+- Crea el usuario peruvian 10001.
 - Instala requirements.txt y, con ARG INSTALAR_IA=1, también requirements-ia.txt (onnxruntime y numpy ya quedan listos).
 - Copia el código y ejecuta collectstatic con valores ficticios (no usa la base ni secretos).
-- Crea /app/modelos. USER riachuelo. Expone 8000.
+- Crea /app/modelos. USER peruvian. Expone 8000.
 - .dockerignore evita que .env, .venv, media, db.sqlite3, etc. entren a la imagen.
 
-### 6.5 Variables de entorno del VPS (/srv/riachuelo/deploy/.env.piloto)
+### 6.5 Variables de entorno del VPS (/srv/peruvian/deploy/.env.piloto)
 
-Se editan con nano /srv/riachuelo/deploy/.env.piloto y se aplican con bash /srv/riachuelo/deploy/actualizar.sh. Nombres de las variables (los valores secretos nunca se escriben en el chat ni en Git):
+Se editan con nano /srv/peruvian/deploy/.env.piloto y se aplican con bash /srv/peruvian/deploy/actualizar.sh. Nombres de las variables (los valores secretos nunca se escriben en el chat ni en Git):
 
 - APP_ENV=piloto (exige HTTPS, Cloudinary y PostgreSQL; prohíbe datos de demostración)
 - DJANGO_DEBUG=false
 - DJANGO_SECRET_KEY (la generó instalar.sh)
-- ALLOWED_HOSTS=monitoreo.agricolariachuelo.org
-- CSRF_TRUSTED_ORIGINS=https://monitoreo.agricolariachuelo.org
-- PUBLIC_BASE_URL=https://monitoreo.agricolariachuelo.org (se usa en el enlace de los avisos de WhatsApp)
+- ALLOWED_HOSTS=monitoreo.agricolaperuvian.org
+- CSRF_TRUSTED_ORIGINS=https://monitoreo.agricolaperuvian.org
+- PUBLIC_BASE_URL=https://monitoreo.agricolaperuvian.org (se usa en el enlace de los avisos de WhatsApp)
 - DATABASE_URL (cadena del Session pooler de Supabase, puerto 5432; contraseña solo letras y números)
 - DB_SSLMODE=require
 - DB_LIMITE_MB=500 (plan Free; 8192 si se pasa a Pro)
@@ -340,11 +340,11 @@ Se editan con nano /srv/riachuelo/deploy/.env.piloto y se aplican con bash /srv/
 - WHATSAPP_TEMPLATE=caso_confirmado, WHATSAPP_TEMPLATE_LANG=es
 - LOG_LEVEL=INFO, LOG_REQUESTS=true, LOG_SLOW_MS=1500, LOG_COLOR=0
 
-Archivo /srv/riachuelo/deploy/.env (sin secretos, lo genera instalar.sh): DOMINIO, TRAEFIK_NETWORK (riachuelo-proxy), TRAEFIK_ENTRY_HTTPS (websecure), TRAEFIK_ENTRY_HTTP (web), TRAEFIK_CERTRESOLVER (letsencrypt).
+Archivo /srv/peruvian/deploy/.env (sin secretos, lo genera instalar.sh): DOMINIO, TRAEFIK_NETWORK (peruvian-proxy), TRAEFIK_ENTRY_HTTPS (websecure), TRAEFIK_ENTRY_HTTP (web), TRAEFIK_CERTRESOLVER (letsencrypt).
 
 ### 6.6 Comandos de operación en el VPS
 
-Todos desde cd /srv/riachuelo/deploy:
+Todos desde cd /srv/peruvian/deploy:
 
 - docker compose ps: estado de los contenedores.
 - docker compose logs -f --tail 50 web worker: consola en vivo (Ctrl + C para salir). Cada petición sale en una línea con su traceId.
@@ -355,20 +355,20 @@ Todos desde cd /srv/riachuelo/deploy:
 - docker compose exec web python manage.py respaldo: respaldo pg_dump (pendiente de probar en el VPS; ver pendientes).
 - docker compose exec web python manage.py mantenimiento: limpia sesiones, tokens vencidos y caché vieja.
 - bash actualizar.sh: aplica cambios de código, de .env.piloto o del modelo.
-- bash desinstalar.sh: retira la plataforma al terminar el proyecto (borra contenedores, imágenes y /srv/riachuelo; OpenClaw y Traefik quedan intactos). Después quitar el registro DNS monitoreo en Hostinger.
+- bash desinstalar.sh: retira la plataforma al terminar el proyecto (borra contenedores, imágenes y /srv/peruvian; OpenClaw y Traefik quedan intactos). Después quitar el registro DNS monitoreo en Hostinger.
 
 ### 6.7 Instalación inicial (ya hecha, solo como referencia)
 
-1. Clonar el repositorio en /srv/riachuelo (al principio se usó un tar.gz; ahora es un clon de git en la rama prueba2).
-2. bash /srv/riachuelo/deploy/instalar.sh (crea .env.piloto desde la plantilla y se detiene).
-3. nano /srv/riachuelo/deploy/.env.piloto (pegar DATABASE_URL y CLOUDINARY_URL).
-4. bash /srv/riachuelo/deploy/instalar.sh (construye, levanta y diagnostica).
+1. Clonar el repositorio en /srv/peruvian (al principio se usó un tar.gz; ahora es un clon de git en la rama prueba2).
+2. bash /srv/peruvian/deploy/instalar.sh (crea .env.piloto desde la plantilla y se detiene).
+3. nano /srv/peruvian/deploy/.env.piloto (pegar DATABASE_URL y CLOUDINARY_URL).
+4. bash /srv/peruvian/deploy/instalar.sh (construye, levanta y diagnostica).
 5. docker compose exec web python manage.py createsuperuser.
 
 ### 6.8 Errores que ya ocurrieron en el despliegue y cómo se resolvieron
 
 - collectstatic fallaba porque leaflet.js tenía una línea sourceMappingURL que apuntaba a un archivo inexistente. Se quitó la línea del archivo vendorizado.
-- instalar.sh no detectaba la red de Traefik porque Traefik está en modo host. Se corrigió: ahora detecta el modo host y crea la red riachuelo-proxy.
+- instalar.sh no detectaba la red de Traefik porque Traefik está en modo host. Se corrigió: ahora detecta el modo host y crea la red peruvian-proxy.
 - CLOUDINARY_URL se pegó con el texto de ejemplo del panel (con los marcadores en vez de la clave real). El usuario lo corrigió con los valores reales.
 - El certificado falló al principio con NXDOMAIN porque el DNS aún no existía. Se resolvió con docker compose up -d --force-recreate web después de que el registro A estuvo activo.
 - actualizar.sh ahora muestra los logs si la web no arranca, para no quedar a ciegas.
@@ -378,8 +378,8 @@ Todos desde cd /srv/riachuelo/deploy:
 
 Petición desde un navegador o desde la app:
 
-1. El cliente resuelve monitoreo.agricolariachuelo.org a 179.198.103.82.
-2. Traefik recibe en 443 (o en 80 y redirige a 443), termina TLS con el certificado de Let's Encrypt y reenvía al contenedor riachuelo-web-1 en el puerto 8000 por la red riachuelo-proxy.
+1. El cliente resuelve monitoreo.agricolaperuvian.org a 179.198.103.82.
+2. Traefik recibe en 443 (o en 80 y redirige a 443), termina TLS con el certificado de Let's Encrypt y reenvía al contenedor peruvian-web-1 en el puerto 8000 por la red peruvian-proxy.
 3. Gunicorn (2 procesos, 4 hilos cada uno) pasa la petición a Django.
 4. El middleware de diagnóstico asigna un traceId, registra la petición en la consola y avisa si tarda más de 1500 ms.
 5. Rutas:
@@ -390,7 +390,7 @@ Petición desde un navegador o desde la app:
 6. Django lee y escribe en Supabase PostgreSQL por el Session pooler (puerto 5432, TLS).
 7. Las fotos nunca pasan por la base: se guardan en Cloudinary y la base solo guarda su identificador. La web genera URLs firmadas al mostrar cada foto.
 
-Worker (riachuelo-worker-1), bucle continuo:
+Worker (peruvian-worker-1), bucle continuo:
 
 1. Comprueba si hay un modelo de IA activo (tabla model_configs con active=True). Si no hay, avisa una vez en el log y no analiza; sigue enviando avisos pendientes.
 2. Si hay modelo, lo carga con el detector configurado (IA_DETECTOR=onnx, archivo MODEL_PATH).
@@ -408,7 +408,7 @@ La web se actualiza sola con HTMX: la bandeja de casos cada 15 segundos y la act
 
 ### 8.1 Proyectos
 
-- riachuelo-piloto: el de producción. Región São Paulo (sa-east-1). Plan Free. Sin datos de demostración. Es el que usa el VPS.
+- peruvian-piloto: el de producción. Región São Paulo (sa-east-1). Plan Free. Sin datos de demostración. Es el que usa el VPS.
 - Proyecto de desarrollo: separado, en región us-west-2, con datos de demostración. Se usa desde la PC para probar como en el piloto (opcional; en local también se puede usar SQLite).
 
 Nunca se mezclan datos de prueba con evidencia del piloto.
@@ -536,7 +536,7 @@ El Security Advisor de Supabase muestra avisos "RLS enabled, no policy" de nivel
 
 - Medido con datos sintéticos (docs/perf/datos_sinteticos.sql): 100 000 fotos con análisis y unos 19 000 casos ocupan unos 103 MB, alrededor de 1 KB por foto. El plan Free (500 MB) alcanza para unas 300 000 fotos. El límite real está en los créditos de Cloudinary.
 - DB_LIMITE_MB hace que el diagnóstico avise al llegar al 80 % del plan.
-- Respaldo: python manage.py respaldo genera respaldos/riachuelo-ENTORNO-FECHA.dump (pg_dump formato custom). Semanal en Free. PENDIENTE configurarlo y probarlo desde el VPS (requiere pg_dump en la imagen o en el host y una carpeta con escritura, porque el contenedor es de solo lectura).
+- Respaldo: python manage.py respaldo genera respaldos/peruvian-ENTORNO-FECHA.dump (pg_dump formato custom). Semanal en Free. PENDIENTE configurarlo y probarlo desde el VPS (requiere pg_dump en la imagen o en el host y una carpeta con escritura, porque el contenedor es de solo lectura).
 - Restaurar: pg_restore --no-owner --no-privileges -d "DATABASE_URL" archivo.dump y luego migrate.
 - Mantenimiento semanal: python manage.py mantenimiento (en Free además evita la pausa por inactividad del proyecto).
 - Revisión tras cambios: python manage.py diagnostico --red.
@@ -554,7 +554,7 @@ El Security Advisor de Supabase muestra avisos "RLS enabled, no policy" de nivel
 
 ### 9.2 Estructura de carpetas e identificadores
 
-- Ruta: riachuelo/{prefijo}/{sesión}/{pasada}/{captura}, por ejemplo riachuelo/piloto/UUID_SESION/UUID_PASADA/UUID_CAPTURA.
+- Ruta: peruvian/{prefijo}/{sesión}/{pasada}/{captura}, por ejemplo peruvian/piloto/UUID_SESION/UUID_PASADA/UUID_CAPTURA.
 - public_id = captureId (el UUID que genera la app).
 - Tipo de entrega: authenticated. Sin URL firmada la foto no se ve.
 
@@ -596,7 +596,7 @@ Con CLOUDINARY_URL vacío y APP_ENV=dev se usa el "Cloudinary simulado" (ADR-W-0
 
 - El modelo YOLO todavía no está entrenado. No existe best.pt ni modelo.onnx.
 - No hay ninguna fila activa en model_configs en el piloto.
-- La configuración del VPS ya está preparada: IA_DETECTOR=onnx, MODEL_PATH=modelos/modelo.onnx, onnxruntime y numpy instalados en la imagen, carpeta /srv/riachuelo/deploy/modelos/ montada en /app/modelos.
+- La configuración del VPS ya está preparada: IA_DETECTOR=onnx, MODEL_PATH=modelos/modelo.onnx, onnxruntime y numpy instalados en la imagen, carpeta /srv/peruvian/deploy/modelos/ montada en /app/modelos.
 - El worker corre y, al no haber modelo activo, escribe en el log que no hay modelo y no analiza. No inventa resultados.
 - Cuando la app confirma una foto sin modelo activo, la captura se guarda igual (sin tarea; se registra un error en el log). Cuando se active un modelo, el worker encola automáticamente (cada 60 segundos) todas las fotos aceptadas que quedaron sin tarea y las analiza.
 - Mientras tanto, el especialista puede abrir un caso manualmente desde la foto (captura, botón abrir caso, origen MANUAL).
@@ -624,12 +624,12 @@ yolo export model=best.pt format=onnx imgsz=640
 1. Copiar el archivo al VPS con el nombre modelo.onnx. Desde la PC:
 
 ```
-scp modelo.onnx root@179.198.103.82:/srv/riachuelo/deploy/modelos/
+scp modelo.onnx root@179.198.103.82:/srv/peruvian/deploy/modelos/
 ```
 
    El archivo no se sube a Git (está en .gitignore).
 
-2. En https://monitoreo.agricolariachuelo.org/gestion/ entrar como administrador, sección Modelos de IA, crear una configuración:
+2. En https://monitoreo.agricolaperuvian.org/gestion/ entrar como administrador, sección Modelos de IA, crear una configuración:
    - name: por ejemplo yolo11n-chanchito
    - version: única, por ejemplo 2026.10-v1
    - weights_uri: modelos/modelo.onnx
@@ -644,7 +644,7 @@ scp modelo.onnx root@179.198.103.82:/srv/riachuelo/deploy/modelos/
 3. En el VPS:
 
 ```
-cd /srv/riachuelo && bash deploy/actualizar.sh
+cd /srv/peruvian && bash deploy/actualizar.sh
 ```
 
 4. Verificar: docker compose logs -f worker debe mostrar "Detector «onnx» listo con el modelo ..." con las clases y el umbral. En la web, pantalla IA (/ia/) muestra la cola y el estado. Las fotos que estaban esperando se analizan solas.
@@ -850,10 +850,10 @@ Detalles en docs/INTEGRACION_APP.md y en el Maestro App Móvil, secciones 15 y 2
 
 - Versión 0.4.6, configuración CFG-7, Expo SDK 57.
 - Rama de la app: fase4-sincronizacion.
-- Cuenta de EAS (compilación): oscar2020. Paquete Android: pe.riachuelo.monitoreo.
+- Cuenta de EAS (compilación): oscar2020. Paquete Android: pe.peruvian.monitoreo.
 - Fase 4 (sincronización) terminada en código. Falta confirmar una sincronización real con el piloto en el campo.
 - Usa el ticket v2.0 para subir fotos.
-- Apunta a https://monitoreo.agricolariachuelo.org.
+- Apunta a https://monitoreo.agricolaperuvian.org.
 - Requisito nuevo pendiente: "Ubicar plaga en el mapa".
 - Para conectar la app desde otro chat del mismo proyecto se dejó claude/HANDOFF_APP_MOVIL.md.
 
@@ -941,7 +941,7 @@ python manage.py test
 IA:
 
 1. Entrenar el modelo YOLO con fotos reales etiquetadas del fundo, definir clases y umbrales.
-2. Exportar a ONNX, copiar a /srv/riachuelo/deploy/modelos/modelo.onnx, crear la configuración activa en /gestion/ y ejecutar actualizar.sh (sección 10.4).
+2. Exportar a ONNX, copiar a /srv/peruvian/deploy/modelos/modelo.onnx, crear la configuración activa en /gestion/ y ejecutar actualizar.sh (sección 10.4).
 3. Verificar tiempos y memoria del worker con el modelo real.
 
 Mapa y ubicaciones:
@@ -990,21 +990,21 @@ Documentación:
 
 ## 24. Datos de referencia rápida
 
-- Web: https://monitoreo.agricolariachuelo.org
-- Django Admin: https://monitoreo.agricolariachuelo.org/gestion/
-- Salud: https://monitoreo.agricolariachuelo.org/api/v1/health
-- Esquema API: https://monitoreo.agricolariachuelo.org/api/v1/schema
+- Web: https://monitoreo.agricolaperuvian.org
+- Django Admin: https://monitoreo.agricolaperuvian.org/gestion/
+- Salud: https://monitoreo.agricolaperuvian.org/api/v1/health
+- Esquema API: https://monitoreo.agricolaperuvian.org/api/v1/schema
 - VPS: Hostinger KVM 1, Ubuntu 24.04, IP 179.198.103.82, acceso root por SSH o consola web de Hostinger
-- Código en el VPS: /srv/riachuelo; despliegue en /srv/riachuelo/deploy
-- Secretos en el VPS: /srv/riachuelo/deploy/.env.piloto (permiso 600)
-- Modelo de IA en el VPS: /srv/riachuelo/deploy/modelos/modelo.onnx
-- Contenedores: riachuelo-web-1, riachuelo-worker-1; Traefik: traefik-mzks-traefik-1; red: riachuelo-proxy
-- GitHub: OskitarBB/agricola-riachuelo-platform, rama prueba2
-- Carpeta local: C:\Users\oscos\Videos\agricola-riachuelo-platform
-- Supabase piloto: riachuelo-piloto, sa-east-1, Session pooler 5432, plan Free
+- Código en el VPS: /srv/peruvian; despliegue en /srv/peruvian/deploy
+- Secretos en el VPS: /srv/peruvian/deploy/.env.piloto (permiso 600)
+- Modelo de IA en el VPS: /srv/peruvian/deploy/modelos/modelo.onnx
+- Contenedores: peruvian-web-1, peruvian-worker-1; Traefik: traefik-mzks-traefik-1; red: peruvian-proxy
+- GitHub: OskitarBB/agricola-peruvian-platform, rama prueba2
+- Carpeta local: C:\Users\oscos\Videos\agricola-peruvian-platform
+- Supabase piloto: peruvian-piloto, sa-east-1, Session pooler 5432, plan Free
 - Cloudinary: cloud wd9meyw0, prefijo piloto, fotos authenticated, transformaciones miniatura y revision
 - Comando para publicar cambios (PC): git pull, git add -A, git commit -m "mensaje", git push
-- Comando para actualizar el VPS: cd /srv/riachuelo && git pull && bash deploy/actualizar.sh
+- Comando para actualizar el VPS: cd /srv/peruvian && git pull && bash deploy/actualizar.sh
 - Catálogo piloto: SWG1 31 hileras, SWG2 16, SWG5 36 (83 en total), sin coordenadas
 - Estado IA: sin modelo; worker esperando
 - Estado WhatsApp: consola

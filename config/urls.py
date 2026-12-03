@@ -5,8 +5,8 @@ from django.http import HttpResponsePermanentRedirect
 from django.templatetags.static import static
 from django.urls import include, path
 
-admin.site.site_header = "Riachuelo · Gestión"
-admin.site.site_title = "Riachuelo · Gestión"
+admin.site.site_header = "Peruvian · Gestión"
+admin.site.site_title = "Peruvian · Gestión"
 admin.site.index_title = "Catálogos, perfiles de calidad y modelos de IA"
 
 
@@ -14,6 +14,14 @@ def favicon(request):
     # Los navegadores piden /favicon.ico aunque la página declare otro ícono; se resuelve en cada petición
     # para respetar el nombre con hash de whitenoise (CompressedManifestStaticFilesStorage).
     return HttpResponsePermanentRedirect(static("web/img/favicon.ico"))
+
+
+def admin_has_permission(request):
+    user = request.user
+    return bool(user.is_authenticated and user.can_use_web and user.is_staff)
+
+
+admin.site.has_permission = admin_has_permission
 
 
 urlpatterns = [

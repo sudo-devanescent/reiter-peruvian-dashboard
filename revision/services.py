@@ -43,10 +43,10 @@ class StaleReview(Exception):
         self.current = current
 
 
-def _require_specialist(user):
-    # RN-W01 (RN-01 del curso): solo el ESPECIALISTA_FITOSANITARIO confirma, descarta o corrige.
-    if not (user and user.is_authenticated and user.is_active and user.has_role(Role.ESPECIALISTA_FITOSANITARIO)):
-        raise PermissionDenied("Solo el especialista fitosanitario puede decidir un caso")
+def _require_admin(user):
+    # RN-W01 (RN-01 del curso): solo el ADMINISTRADOR confirma, descarta o corrige.
+    if not (user and user.is_authenticated and user.is_active and user.has_role(Role.ADMINISTRADOR)):
+        raise PermissionDenied("Solo el administrador puede decidir un caso")
 
 
 def case_location(capture):
@@ -161,7 +161,7 @@ def _auto_confirm_if_confident(case, task):
 def open_manual_case(capture_id, user):
     """El especialista abre un caso sobre una foto SIN_INDICIOS_IA, DESCARTADO_POR_IA o ERROR_DE_ANALISIS (falso
     negativo posible)."""
-    _require_specialist(user)
+    _require_admin(user)
     with transaction.atomic():
         capture = Capture.objects.select_related("sequence", "monitoring_pass").select_for_update().get(pk=capture_id)
         existing = Case.objects.filter(capture=capture).first() or sequence_case(capture.sequence_id)
@@ -230,7 +230,7 @@ def _apply_detection_status(case, decision, rejected):
 
 def decide_case(case_id, user, decision, observation="", confirmed_class="", rejected_detection_ids=()):
     """CU6/CU7: decisión del especialista. Una sola transacción: decisión + cajas + caso + avisos + auditoría."""
-    _require_specialist(user)
+    _require_admin(user)
     with transaction.atomic():
         case = Case.objects.select_for_update(of=("self",)).select_related("ai_task__model_config").get(pk=case_id)
         if case.status not in DECIDIBLES:  # v1.3: «Confirmado por IA» también lo decide el especialista
@@ -256,7 +256,7 @@ def decide_case(case_id, user, decision, observation="", confirmed_class="", rej
 def correct_decision(case_id, user, decision, observation, correction_reason, expected_review_id,
                      confirmed_class="", rejected_detection_ids=()):
     """Corrección (8.5): nueva decisión que reemplaza a la vigente; la anterior se conserva en el historial."""
-    _require_specialist(user)
+    _require_admin(user)
     correction_reason = (correction_reason or "").strip()
     if not correction_reason:
         raise ValidationError({"correction_reason": "Explica por qué corriges la decisión."})

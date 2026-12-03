@@ -1,4 +1,4 @@
-# Integración con la app móvil (`agricola-riachuelo-mobile`)
+# Integración con la app móvil (`agricola-peruvian-mobile`)
 
 Contrato `/api/v1` del Maestro App Móvil v2.0, §15. JSON en camelCase, fechas ISO-8601 UTC y rutas sin barra
 final (también se acepta con barra). Esquema OpenAPI: `GET /api/v1/schema`.
@@ -85,7 +85,7 @@ este camino se desactiva cuando la app migre a la forma B.
 3. `POST /captures/upload` **JSON** con `{metadata, cloudinary:{publicId, version, signature, bytes, format, width, height, etag}}`.
 
 En dev sin `CLOUDINARY_URL`, `upload.url` apunta a la propia laptop
-(`http://<IP>:8000/dev/cloudinary/v1_1/riachuelo-simulado/image/upload`) con la misma firma del SDK.
+(`http://<IP>:8000/dev/cloudinary/v1_1/peruvian-simulado/image/upload`) con la misma firma del SDK.
 
 ## 5. Lo que pasa después (sin acción de la app)
 

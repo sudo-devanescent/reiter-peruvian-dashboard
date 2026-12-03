@@ -349,7 +349,7 @@ class Sincronizacion(SyncMixin, Base):
         t = r.json()
         self.assertFalse(t["alreadyConfirmed"])
         up = t["upload"]
-        self.assertEqual(up["publicId"], f"riachuelo/{nube.settings.CLOUDINARY_ENV_PREFIX}/{self.sid}/{self.pid}/{self.cid}")
+        self.assertEqual(up["publicId"], f"peruvian/{nube.settings.CLOUDINARY_ENV_PREFIX}/{self.sid}/{self.pid}/{self.cid}")
         self.assertTrue(up["url"].startswith("https://api.cloudinary.com/v1_1/"))
         self.assertEqual((up["fields"]["type"], up["fields"]["overwrite"]), ("authenticated", "false"))
         firmados = {k: v for k, v in up["fields"].items() if k not in ("api_key", "signature")}

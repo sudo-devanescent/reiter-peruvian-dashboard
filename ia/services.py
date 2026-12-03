@@ -11,7 +11,7 @@ from auditoria import services as audit
 from evidencias.models import ANALYZABLE_QUALITY, Capture
 from ia.models import AiStatus, AiTask, Detection, ModelConfig
 
-log = logging.getLogger("riachuelo.ia")
+log = logging.getLogger("peruvian.ia")
 
 LEASE = timedelta(minutes=5)  # si el worker muere, la tarea vuelve a estar disponible
 MAX_ATTEMPTS = 3  # luego ERROR_DE_ANALISIS (no es un negativo)

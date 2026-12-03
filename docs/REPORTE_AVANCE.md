@@ -31,7 +31,7 @@
   (ultralytics). Los avisos de WhatsApp van por plantilla Cloud API o se imprimen en consola.
 - **Errores por consola**: una línea por petición con `traceId` (LENTA si pasa 1,5 s), errores de la API con su
   código, errores del navegador reenviados al servidor, resumen al arrancar, chequeos de Django
-  (`riachuelo.E00x/W00x`) y el comando `python manage.py diagnostico [--red]`.
+  (`peruvian.E00x/W00x`) y el comando `python manage.py diagnostico [--red]`.
 - **Cloudinary simulado** para desarrollo (ADR-W-001) y **datos de demostración**: 3 lotes, 576 fotos, casos en
   todos los estados, avisos enviados y con error, y una tarea con error.
 - **Arranque en Windows** con `iniciar.bat` (crea `.venv`, `.env` con clave, migra, carga la demo, revisa la
@@ -54,7 +54,7 @@ Iniciales en todas las apps, más `auditoria/0003_tabla_cache.py`, que crea la t
 | Comando | Resultado |
 |---|---|
 | `python manage.py check` | sin observaciones |
-| `python manage.py check --deploy` (configuración piloto) | solo `riachuelo.W005`: faltan los pesos del modelo |
+| `python manage.py check --deploy` (configuración piloto) | solo `peruvian.W005`: faltan los pesos del modelo |
 | `python manage.py makemigrations --check --dry-run` | No changes detected |
 | `python manage.py test` en PostgreSQL 16 | **128 pruebas OK**: 66 de referencia del Anexo F + 30 de la API + 11 de IA/ONNX/worker + 6 del simulador + 15 extras |
 | `python manage.py test` en SQLite | 128 OK (3 omitidas: RLS y concurrencia, solo PostgreSQL) |

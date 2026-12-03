@@ -21,14 +21,14 @@ __pycache__/
 .vscode/
 
 # Respaldo del historial anterior
-.git_riachuelo_backup/
+.git_peruvian_backup/
 
 # Archivos de claves privadas
 *.pem
 *.key
 
 # Documentación heredada
-docs/Plataforma_Riachuelo_como_funciona*.pdf
+docs/Plataforma_Peruvian_como_funciona*.pdf
 
 # Fotografías generadas para demostraciones
 media/demo_cache/

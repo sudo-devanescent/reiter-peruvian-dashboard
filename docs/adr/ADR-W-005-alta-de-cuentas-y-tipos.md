@@ -3,7 +3,7 @@
 05/10/2026 · Estado: aceptada (pedido del equipo del proyecto) · Autor: Claude (asistente de desarrollo)
 
 **Contexto.** En el Maestro Web v1.0 (§7.5) las cuentas solo nacen pendientes desde la app (`POST /auth/register`,
-D-05) y el administrador las aprueba en WEB-13. Con el piloto ya publicado en `monitoreo.agricolariachuelo.org` y la
+D-05) y el administrador las aprueba en WEB-13. Con el piloto ya publicado en `monitoreo.agricolaperuvian.org` y la
 app todavía sin conectar al servidor (fase 4), nadie podía obtener una cuenta de la web salvo con `createsuperuser`.
 Además, un especialista o supervisor no debería instalar la app solo para registrarse. El equipo pidió que los
 operadores tengan cuentas distintas de las de quienes usan la web.

@@ -17,8 +17,8 @@
 # agrupa por secuencia para que las dos cámaras de la misma orden queden en la misma división).
 #
 # Solo lee: no cambia la base ni Cloudinary. En el VPS el contenedor es de solo lectura; usar un volumen:
-#   mkdir -p /srv/riachuelo/datasets && chown 10001:10001 /srv/riachuelo/datasets
-#   cd /srv/riachuelo/deploy && docker compose run --rm -v /srv/riachuelo/datasets:/salida web \
+#   mkdir -p /srv/peruvian/datasets && chown 10001:10001 /srv/peruvian/datasets
+#   cd /srv/peruvian/deploy && docker compose run --rm -v /srv/peruvian/datasets:/salida web \
 #       python manage.py exportar_dataset --modo revisados --salida /salida/revisados_2026-11
 import csv
 import io

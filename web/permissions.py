@@ -11,25 +11,25 @@ from django_htmx.http import HttpResponseClientRedirect
 
 from cuentas.models import Role
 
-A, E, S = Role.ADMINISTRADOR, Role.ESPECIALISTA_FITOSANITARIO, Role.SUPERVISOR
+A = Role.ADMINISTRADOR
 
 PERMISOS = {
-    "dashboard.ver": {A, E, S},
-    "bandeja.ver": {A, E, S},
-    "caso.ver": {A, E, S},
-    "caso.decidir": {E},
-    "caso.corregir": {E},
-    "caso.abrir_manual": {E},
-    "mapa.ver": {A, E, S},
-    "sesiones.ver": {A, E, S},
-    "reportes.exportar": {A, E, S},
-    "notificaciones.ver": {A, E, S},
-    "ia.ver": {A, E},
+    "dashboard.ver": {A},
+    "bandeja.ver": {A},
+    "caso.ver": {A},
+    "caso.decidir": {A},
+    "caso.corregir": {A},
+    "caso.abrir_manual": {A},
+    "mapa.ver": {A},
+    "sesiones.ver": {A},
+    "reportes.exportar": {A},
+    "notificaciones.ver": {A},
+    "ia.ver": {A},
     "ia.reencolar": {A},
     "usuarios.gestionar": {A},
     "dispositivos.gestionar": {A},
     "destinatarios.gestionar": {A},
-    "catalogos.gestionar": {A, S},  # v1.2 (ADR-W-006): lotes, hileras, segmentos y marcadores
+    "catalogos.gestionar": {A},  # v1.2 (ADR-W-006): lotes, hileras, segmentos y marcadores
     "auditoria.ver": {A},
     "limpieza.ejecutar": {A},  # v1.3.1 (ADR-W-008): borrar fotos para siempre (sesiones o descartadas por la IA)
 }

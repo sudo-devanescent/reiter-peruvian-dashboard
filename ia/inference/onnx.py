@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ia.inference import Cronometro, DetectorNoDisponible, Resultado, abrir_imagen
 
-log = logging.getLogger("riachuelo.ia.onnx")
+log = logging.getLogger("peruvian.ia.onnx")
 
 
 def letterbox(img, size):

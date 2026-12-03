@@ -16,7 +16,7 @@ class Role(models.TextChoices):
 
 
 # Roles que pueden entrar a la web (DW-05). OPERADOR_CAMPO usa solo la app móvil.
-WEB_ROLES = frozenset({Role.ADMINISTRADOR, Role.ESPECIALISTA_FITOSANITARIO, Role.SUPERVISOR})
+WEB_ROLES = frozenset({Role.ADMINISTRADOR})
 # Roles que pueden usar la app móvil (RN-02 del Maestro App Móvil, MOBILE_ALLOWED_ROLES).
 # Roles que trabajan en el campo con la app (controlador, cámaras, sincronización).
 MOBILE_FIELD_ROLES = frozenset({Role.OPERADOR_CAMPO, Role.ADMINISTRADOR})

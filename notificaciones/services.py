@@ -15,7 +15,7 @@ from notificaciones.models import Notification, NotificationRecipient, Notificat
 from notificaciones.whatsapp import WhatsAppError
 from revision.models import Case, CaseNotificationStatus
 
-log = logging.getLogger("riachuelo.avisos")
+log = logging.getLogger("peruvian.avisos")
 
 MAX_ATTEMPTS = 5
 LEASE = timedelta(minutes=2)

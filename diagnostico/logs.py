@@ -38,7 +38,7 @@ class ConsoleFormatter(logging.Formatter):
         nivel = record.levelname
         icono = ICONOS.get(nivel, "•")
         trace = getattr(record, "trace_id", "") or current_trace_id()
-        origen = record.name.replace("riachuelo.", "")
+        origen = record.name.replace("peruvian.", "")
         msg = record.getMessage()
         if record.exc_info:
             msg += "\n" + self.formatException(record.exc_info)

@@ -21,10 +21,10 @@ import cloudinary.utils
 from django.conf import settings
 from django.urls import reverse
 
-log = logging.getLogger("riachuelo.nube")
+log = logging.getLogger("peruvian.nube")
 
 REAL, SIMULADO, SIN_CONFIGURAR = "real", "simulado", "sin_configurar"
-SIM_CLOUD_NAME = "riachuelo-simulado"
+SIM_CLOUD_NAME = "peruvian-simulado"
 SIM_API_KEY = "000000000000000"
 
 # Tamaños de entrega (28.7 del maestro móvil, 14.1 del Maestro Web). v1.3.1: la transformación va escrita en la URL
@@ -86,7 +86,7 @@ def _exigir_configuracion():
 
 # ------------------------------------------------------------------ public_id (D-32)
 def public_id_for(session_id, pass_id, capture_id) -> str:
-    return f"riachuelo/{settings.CLOUDINARY_ENV_PREFIX}/{session_id}/{pass_id}/{capture_id}"
+    return f"peruvian/{settings.CLOUDINARY_ENV_PREFIX}/{session_id}/{pass_id}/{capture_id}"
 
 
 # ------------------------------------------------------------------ ticket de subida (15.7, paso 1)

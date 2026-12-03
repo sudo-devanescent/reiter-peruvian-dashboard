@@ -145,7 +145,7 @@ def crear_evidencia_demo(operador, secuencias_por_pasada=12, semilla=7):
                             device=devices[role], camera_role=role, camera_user=operador, operator_user=operador,
                             captured_at=t, width=3000, height=4000, size_bytes=3_900_000,
                             md5=hashlib.md5(str(cid).encode()).hexdigest(), quality_status=q, app_version="0.3.0",
-                            cloudinary_public_id=f"riachuelo/dev/{s.pk}/{p.pk}/{cid}", cloudinary_version=1700000000,
+                            cloudinary_public_id=f"peruvian/dev/{s.pk}/{p.pk}/{cid}", cloudinary_version=1700000000,
                             cloudinary_bytes=3_900_000, cloudinary_format="jpg")
                         QualityResult.objects.create(capture=cap, status=q, profile_version="Q0",
                                                      reasons=[] if q == QualityStatus.UTILIZABLE else ["NITIDEZ_BAJA"])

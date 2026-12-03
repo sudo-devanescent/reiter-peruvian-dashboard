@@ -14,7 +14,7 @@ from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 
 from diagnostico.contexto import current_trace_id
 
-log = logging.getLogger("riachuelo.api")
+log = logging.getLogger("peruvian.api")
 
 # Mensajes por defecto (el texto que ve la persona lo decide la app con API_ERROR_MESSAGES, §19).
 MESSAGES = {

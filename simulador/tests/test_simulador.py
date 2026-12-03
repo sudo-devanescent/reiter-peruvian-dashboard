@@ -38,7 +38,7 @@ def jpeg(w=600, h=800, color=(60, 120, 50)):
 @skipUnless(_simulador_montado(), "Las rutas /dev/ solo existen con APP_ENV=dev")
 class CloudinarySimulado(SyncMixin, Base):
     def setUp(self):
-        self.media = tempfile.mkdtemp(prefix="riachuelo-media-")
+        self.media = tempfile.mkdtemp(prefix="peruvian-media-")
         self.ajustes = override_settings(CLOUDINARY_URL="", APP_ENV="dev", MEDIA_ROOT=self.media)
         self.ajustes.enable()
         nube.configurar()
@@ -63,7 +63,7 @@ class CloudinarySimulado(SyncMixin, Base):
         r = self.c.post(f"{API}/captures/{self.cid}/upload-ticket", self.ticket_body(len(data), md5), format="json")
         self.assertEqual(r.status_code, 200, r.content)
         ticket = r.json()["upload"]
-        self.assertIn("/dev/cloudinary/v1_1/riachuelo-simulado/image/upload", ticket["url"])
+        self.assertIn("/dev/cloudinary/v1_1/peruvian-simulado/image/upload", ticket["url"])
 
         r = self.subir(ticket, data)
         self.assertEqual(r.status_code, 200, r.content)
@@ -112,7 +112,7 @@ class CloudinarySimulado(SyncMixin, Base):
         self.assertEqual((segundo["version"], segundo["existing"]), (primero["version"], True))
 
     def test_fotos_exigen_sesion_de_la_web(self):
-        url = reverse("simulador:foto", args=["miniatura", "riachuelo/dev/x/y/z"])
+        url = reverse("simulador:foto", args=["miniatura", "peruvian/dev/x/y/z"])
         self.assertEqual(Client().get(url).status_code, 403)
         op = Client()
         op.force_login(self.w.op)  # el operador no usa la web
@@ -125,7 +125,7 @@ class CloudinarySimulado(SyncMixin, Base):
     def test_no_existe_con_cloudinary_real(self):
         with override_settings(CLOUDINARY_URL="cloudinary://123456789012345:secreto@nube-real"):
             nube.configurar()
-            r = APIClient().post(reverse("simulador:subir", args=["riachuelo-simulado"]), {})
+            r = APIClient().post(reverse("simulador:subir", args=["peruvian-simulado"]), {})
             self.assertEqual(r.status_code, 404)
         nube.configurar()
 

@@ -20,10 +20,10 @@ Uso local (Windows, con el `.venv` de la plataforma y `pip install onnxruntime`)
 Exportar fotos en el VPS (el contenedor es de solo lectura; se usa un volumen):
 
 ```
-mkdir -p /srv/riachuelo/datasets && chown 10001:10001 /srv/riachuelo/datasets
-cd /srv/riachuelo/deploy && docker compose run --rm -v /srv/riachuelo/datasets:/salida web \
+mkdir -p /srv/peruvian/datasets && chown 10001:10001 /srv/peruvian/datasets
+cd /srv/peruvian/deploy && docker compose run --rm -v /srv/peruvian/datasets:/salida web \
     python manage.py exportar_dataset --modo fotos --lote SWG5 --desde 2026-10-10 --salida /salida/swg5_fotos
-cd /srv/riachuelo/datasets && tar czf swg5_fotos.tgz swg5_fotos     # luego, desde la PC: scp root@IP:/srv/riachuelo/datasets/swg5_fotos.tgz .
+cd /srv/peruvian/datasets && tar czf swg5_fotos.tgz swg5_fotos     # luego, desde la PC: scp root@IP:/srv/peruvian/datasets/swg5_fotos.tgz .
 ```
 
-Guía completa: doc «Guía YOLO — Chanchito blanco (Riachuelo)» en el proyecto de Claude «INTEGRADOR II».
+Guía completa: doc «Guía YOLO — Chanchito blanco (Peruvian)» en el proyecto de Claude «INTEGRADOR II».

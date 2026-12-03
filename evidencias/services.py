@@ -23,7 +23,7 @@ from ia import services as ia
 from monitoreo.models import CaptureSequence, MonitoringPass, MonitoringSession
 from monitoreo.services import _ensure_device
 
-log = logging.getLogger("riachuelo.capturas")
+log = logging.getLogger("peruvian.capturas")
 
 
 def _parents(session_id, pass_id, sequence_id):

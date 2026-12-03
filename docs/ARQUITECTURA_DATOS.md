@@ -15,7 +15,7 @@ capítulo X (Base de datos) y XII (Seguridad) del informe del Curso Integrador I
 | Dato | Dónde | Quién escribe | Quién lee |
 |---|---|---|---|
 | Cuentas, celulares, catálogos, sesiones, pasadas, secuencias, capturas (metadatos), IA, casos, decisiones, avisos y auditoría | **Supabase PostgreSQL** (`public`) | Solo Django: API, web y worker | Solo Django |
-| Fotos (JPEG originales y derivados) | **Cloudinary**, `type=authenticated`, en `riachuelo/{dev\|piloto}/{sesión}/{pasada}/{captura}` | La app, con un ticket firmado (o el servidor en la compatibilidad v1) | La web, con URLs firmadas; el worker descarga el original |
+| Fotos (JPEG originales y derivados) | **Cloudinary**, `type=authenticated`, en `peruvian/{dev\|piloto}/{sesión}/{pasada}/{captura}` | La app, con un ticket firmado (o el servidor en la compatibilidad v1) | La web, con URLs firmadas; el worker descarga el original |
 | Pesos del modelo YOLO (`.onnx`) | Disco del servidor del worker (`ia/inference/weights/`) | El equipo de IA | worker_ia |
 | Secretos (`DATABASE_URL`, `CLOUDINARY_URL`, WhatsApp, `DJANGO_SECRET_KEY`) | Variables de entorno o `.env` del servidor | Responsable del backend | Django |
 | Datos de campo antes de sincronizar | SQLite local de la app | La app | La app |
@@ -154,7 +154,7 @@ Todos ──INSERT──▶ audit_events
 
 | # | Dónde | Qué hacer | Dev | Piloto |
 |---|---|---|---|---|
-| 1 | Al crear el proyecto | Un proyecto por entorno: `riachuelo-dev` y `riachuelo-piloto`. Región **São Paulo (sa-east-1)** | ✅ | ✅ |
+| 1 | Al crear el proyecto | Un proyecto por entorno: `peruvian-dev` y `peruvian-piloto`. Región **São Paulo (sa-east-1)** | ✅ | ✅ |
 | 2 | Al crear el proyecto | Contraseña de la base larga (24 o más caracteres) **solo con letras y números**, así no rompe la `DATABASE_URL` | ✅ | ✅ |
 | 3 | Connect → Direct → **Session pooler** | Copiar la cadena a `DATABASE_URL` y poner `DB_SSLMODE=require` | ✅ | ✅ |
 | 4 | Project Settings → **Data API** | Desactivar el Data API o, si no aparece la opción, quitar `public` de *Exposed schemas* | Recomendado | ✅ Obligatorio |
@@ -192,7 +192,7 @@ diagnóstico avise al llegar al 80 %.
 
 | Tarea | Comando | Frecuencia |
 |---|---|---|
-| Respaldo (pg_dump, formato custom) | `python manage.py respaldo` → `respaldos/riachuelo-<entorno>-<fecha>.dump` | Semanal en Free; en Pro además están los backups diarios de Supabase |
+| Respaldo (pg_dump, formato custom) | `python manage.py respaldo` → `respaldos/peruvian-<entorno>-<fecha>.dump` | Semanal en Free; en Pro además están los backups diarios de Supabase |
 | Restaurar en una base vacía | `pg_restore --no-owner --no-privileges -d "<DATABASE_URL>" archivo.dump` y luego `migrate` | Ante un desastre o para clonar a dev |
 | Limpieza técnica | `python manage.py mantenimiento`: sesiones y tokens vencidos y caché vieja. En Free además evita la pausa por inactividad | Semanal |
 | Revisión | `python manage.py diagnostico --red` | Tras cada cambio de configuración |
@@ -206,7 +206,7 @@ solo elimina datos técnicos vencidos.
 | | Dev (laptop) | Piloto (servidor) |
 |---|---|---|
 | `APP_ENV` | `dev` | `piloto` (exige HTTPS, Cloudinary, PostgreSQL y prohíbe la demo) |
-| Base | SQLite, o el proyecto Supabase `riachuelo-dev` | Proyecto Supabase `riachuelo-piloto` (Pro) |
+| Base | SQLite, o el proyecto Supabase `peruvian-dev` | Proyecto Supabase `peruvian-piloto` (Pro) |
 | Fotos | Simulado local, o Cloudinary con prefijo `dev` | Cloudinary con prefijo `piloto` |
 | Datos de demostración | Permitidos (`sembrar_demo`) | **Prohibidos** (W-22): solo `sembrar_demo --solo-catalogos` con los catálogos reales |
 | IA | `IA_DETECTOR=simulado` | `IA_DETECTOR=onnx` con el modelo entrenado |

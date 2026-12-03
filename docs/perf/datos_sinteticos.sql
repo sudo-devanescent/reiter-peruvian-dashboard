@@ -1,8 +1,8 @@
 -- docs/perf/datos_sinteticos.sql — Datos sintéticos para medir rendimiento (sección 18 del Maestro Web, Anexo H.1).
 -- SOLO en una COPIA de dev:
---   createdb -T riachuelo riachuelo_perf        (después de `python manage.py sembrar_demo` en riachuelo)
---   psql -d riachuelo_perf -f docs/perf/datos_sinteticos.sql
---   DATABASE_URL=postgres://…/riachuelo_perf python manage.py medir_rendimiento --email especialista@demo.pe
+--   createdb -T peruvian peruvian_perf        (después de `python manage.py sembrar_demo` en peruvian)
+--   psql -d peruvian_perf -f docs/perf/datos_sinteticos.sql
+--   DATABASE_URL=postgres://…/peruvian_perf python manage.py medir_rendimiento --email especialista@demo.pe
 -- Genera 100 000 capturas (1 de cada 15 rechazada por calidad), sus análisis (≈ 20 % con indicio) y un caso por indicio.
 WITH ref AS (SELECT c.sequence_id, c.session_id, c.pass_id, c.device_id, c.camera_user_id, c.operator_user_id
              FROM captures c LIMIT 1)

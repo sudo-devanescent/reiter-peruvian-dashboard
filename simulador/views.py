@@ -22,7 +22,7 @@ from PIL import Image, ImageOps
 from evidencias import nube
 from simulador.fotos import foto_demo_jpeg, foto_real_jpeg
 
-log = logging.getLogger("riachuelo.simulador")
+log = logging.getLogger("peruvian.simulador")
 NO_FIRMADOS = {"file", "api_key", "signature", "resource_type", "cloud_name"}
 
 

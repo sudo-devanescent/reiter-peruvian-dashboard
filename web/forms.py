@@ -110,7 +110,7 @@ class NuevaCuentaForm(forms.Form):
     full_name = forms.CharField(label="Nombre completo", max_length=150, widget=forms.TextInput(attrs={
         "autocomplete": "off", "placeholder": "Nombres y apellidos"}))
     email = forms.EmailField(label="Correo", max_length=254, widget=forms.EmailInput(attrs={
-        "autocomplete": "off", "placeholder": "nombre@riachuelo.pe"}))
+        "autocomplete": "off", "placeholder": "nombre@peruvian.pe"}))
     phone = forms.CharField(label="Celular", max_length=20, required=False, widget=forms.TextInput(attrs={
         "inputmode": "tel", "placeholder": "987654321"}))
     employee_code = forms.CharField(label="Código de trabajador", max_length=30, required=False)

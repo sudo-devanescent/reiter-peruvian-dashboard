@@ -15,7 +15,7 @@ from auditoria import services as audit
 from evidencias import nube
 from evidencias.models import Capture, DeletedCapture, DeletedSession, DeletionReason
 
-log = logging.getLogger("riachuelo.limpieza")
+log = logging.getLogger("peruvian.limpieza")
 
 CONFIRMAR = "ELIMINAR"  # texto que el administrador escribe para confirmar
 LOTE_NUBE = 100  # Cloudinary acepta hasta 100 public_id por llamada a delete_resources

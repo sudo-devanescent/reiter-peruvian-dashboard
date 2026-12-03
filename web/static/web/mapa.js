@@ -17,8 +17,8 @@
   const estado = document.getElementById("mapa-estado");
   const panel = document.getElementById("mapa-herramientas");
   const puedeEditar = !!(panel && panel.dataset.puedeEditar);
-  const aviso = (o) => window.RiachueloToast && window.RiachueloToast(o);
-  const reportar = (t, m, d) => window.RiachueloReportar && window.RiachueloReportar(t, m, d);
+  const aviso = (o) => window.PeruvianToast && window.PeruvianToast(o);
+  const reportar = (t, m, d) => window.PeruvianReportar && window.PeruvianReportar(t, m, d);
   const $ = (id) => document.getElementById(id);
 
   if (!window.L) {
@@ -172,7 +172,7 @@
       const b = texto("button", "Eliminar punto", "btn btn-peligro chico");
       b.type = "button";
       b.addEventListener("click", () => {
-        window.RiachueloConfirmar({ titulo: "Eliminar punto", texto: `¿Eliminar «${p.name}» del mapa?`, aceptar: "Eliminar" })
+        window.PeruvianConfirmar({ titulo: "Eliminar punto", texto: `¿Eliminar «${p.name}» del mapa?`, aceptar: "Eliminar" })
           .then((ok) => { if (ok) enviar({ accion: "punto_eliminar", id: p.id }); });
       });
       div.appendChild(b);
@@ -447,7 +447,7 @@
   if ($("contorno-borrar")) $("contorno-borrar").addEventListener("click", () => {
     const lot = capas.lots.find((l) => l.id === $("ed-lote").value);
     if (!lot || !lot.geometry) { aviso({ tipo: "info", texto: "Ese lote no tiene contorno." }); return; }
-    window.RiachueloConfirmar({ titulo: "Borrar contorno", texto: `¿Borrar el contorno de ${lot.code}?`, aceptar: "Borrar" })
+    window.PeruvianConfirmar({ titulo: "Borrar contorno", texto: `¿Borrar el contorno de ${lot.code}?`, aceptar: "Borrar" })
       .then((ok) => { if (ok) enviar({ accion: "contorno", lote: lot.id, geometry: null }).catch(() => {}); });
   });
 

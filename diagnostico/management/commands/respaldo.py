@@ -1,6 +1,6 @@
 # diagnostico/management/commands/respaldo.py — Copia de seguridad de la base de datos con pg_dump.
 #
-#   python manage.py respaldo                    # respaldos/riachuelo-<entorno>-AAAAMMDD-HHMM.dump (formato custom)
+#   python manage.py respaldo                    # respaldos/peruvian-<entorno>-AAAAMMDD-HHMM.dump (formato custom)
 #   python manage.py respaldo --carpeta D:\copias
 #
 # El plan Free de Supabase no incluye backups (Maestro App Móvil §28.12): hasta pasar a Pro, conviene un respaldo
@@ -35,7 +35,7 @@ class Command(BaseCommand):
         db = settings.DATABASES["default"]
         carpeta = Path(opts["carpeta"])
         carpeta.mkdir(parents=True, exist_ok=True)
-        destino = carpeta / f"riachuelo-{settings.APP_ENV}-{datetime.now():%Y%m%d-%H%M}.dump"
+        destino = carpeta / f"peruvian-{settings.APP_ENV}-{datetime.now():%Y%m%d-%H%M}.dump"
         entorno = dict(os.environ, PGPASSWORD=str(db.get("PASSWORD") or ""),
                        PGSSLMODE=str((db.get("OPTIONS") or {}).get("sslmode", "prefer")))
         comando = [pg_dump, "--format=custom", "--no-owner", "--no-privileges", "--schema=public",

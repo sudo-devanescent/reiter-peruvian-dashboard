@@ -172,7 +172,7 @@ STORAGES = {
 # v1.0+: si falta (o es el ejemplo con <…>) y APP_ENV=dev, se usa el Cloudinary SIMULADO local (evidencias/nube.py).
 CLOUDINARY_URL = env("CLOUDINARY_URL", default="")
 if TESTING and not CLOUDINARY_URL:  # pruebas: SDK real con credenciales ficticias (solo firma local, sin red)
-    CLOUDINARY_URL = "cloudinary://123456789012345:secreto-de-prueba@riachuelo-test"
+    CLOUDINARY_URL = "cloudinary://123456789012345:secreto-de-prueba@peruvian-test"
 CLOUDINARY_ENV_PREFIX = env("CLOUDINARY_ENV_PREFIX", default=APP_ENV)
 # Compatibilidad con la app actual (v1): POST /captures/upload multipart con la foto; el servidor la sube a Cloudinary.
 # Cuando la app use el ticket v2.0 (sube directo a Cloudinary), poner false.
@@ -229,7 +229,7 @@ SIMPLE_JWT = {
     "USER_ID_CLAIM": "user_id",
 }
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Riachuelo · API de la app móvil",
+    "TITLE": "Peruvian · API de la app móvil",
     "DESCRIPTION": "Contrato /api/v1 (Maestro App Móvil v2.0, sección 15). JSON camelCase, fechas ISO-8601 UTC.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,

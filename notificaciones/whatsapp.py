@@ -6,16 +6,16 @@ import uuid
 from django.conf import settings
 from django.utils.module_loading import import_string
 
-log = logging.getLogger("riachuelo.whatsapp")
+log = logging.getLogger("peruvian.whatsapp")
 
 # Texto de la plantilla propuesta (sección 15.3 del Maestro Web); la versión oficial la aprueba Meta (Q-W08).
-PLANTILLA = ("Riachuelo · Caso fitosanitario confirmado por el especialista.\n"
+PLANTILLA = ("Peruvian · Caso fitosanitario confirmado por el especialista.\n"
              "Lote {1}, hilera {2}, {3} ({4}).\n"
              "Foto tomada el {5}.\n"
              "Ver el caso (requiere iniciar sesión): {6}\n"
              "Mensaje automático: no responder a este número.")
 # v1.3 (ADR-W-007): alerta de alta confianza de la IA, sin esperar al especialista (plantilla WHATSAPP_TEMPLATE_IA).
-PLANTILLA_IA = ("Riachuelo · ALERTA de plaga detectada por la IA con alta confianza (pendiente de revisión del "
+PLANTILLA_IA = ("Peruvian · ALERTA de plaga detectada por la IA con alta confianza (pendiente de revisión del "
                 "especialista).\n"
                 "Lote {1}, hilera {2}, {3} ({4}).\n"
                 "Foto tomada el {5}.\n"

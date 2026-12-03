@@ -8,7 +8,7 @@ from django.conf import settings
 
 from diagnostico.contexto import new_trace_id, reset_trace_id, set_trace_id
 
-log = logging.getLogger("riachuelo.http")
+log = logging.getLogger("peruvian.http")
 
 SIN_REGISTRO = ("/static/", "/favicon.ico", "/dev/media/")
 # Sondeos automáticos de la web (actividad cada 20 s, bandeja cada 15 s): solo se escriben si fallan o son lentos.

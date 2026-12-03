@@ -7,7 +7,7 @@ import sys
 
 from django.conf import settings
 
-log = logging.getLogger("riachuelo.arranque")
+log = logging.getLogger("peruvian.arranque")
 _anunciado = False
 
 

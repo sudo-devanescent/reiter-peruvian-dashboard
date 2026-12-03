@@ -21,7 +21,7 @@ from monitoreo.models import (
     SessionStatus,
 )
 
-log = logging.getLogger("riachuelo.sincronizacion")
+log = logging.getLogger("peruvian.sincronizacion")
 
 
 def _campo(field, message):
